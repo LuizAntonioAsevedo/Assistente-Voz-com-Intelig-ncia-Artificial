@@ -1,0 +1,23 @@
+# Ambiente virtual
+venv/
+
+# Variáveis de ambiente
+.env
+
+# Arquivos Python
+__pycache__/
+*.pyc
+
+# Logs
+logs/
+*.log
+
+# Áudios gerados
+assets/*.mp3
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+
+# Configurações do VS Code
+.vscode/
