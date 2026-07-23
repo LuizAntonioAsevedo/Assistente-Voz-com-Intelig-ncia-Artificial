@@ -72,7 +72,7 @@ def limpar_texto(texto):
 async def gerar_audio(texto, arquivo):
 
     communicate = edge_tts.Communicate(
-        texto=texto,
+        text=texto,
         voice=VOICE
     )
 
