@@ -1,32 +1,58 @@
 """
-======================================
-ASSISTENTE DE VOZ
-======================================
+=========================================================
+Assistente de Voz com IA
+Versão 2.0 - Aula 2
+Conversação Contínua
+=========================================================
 
-Fluxo Geral
+Fluxo
 
-Usuário fala
-      │
-      ▼
-Speech To Text
-      │
-      ▼
-Gemini
-      │
-      ▼
-Texto
-      │
-      ▼
-Edge TTS
-      │
-      ▼
-Áudio
+           Início
+              │
+              ▼
+     Exibe mensagem inicial
+              │
+              ▼
+         while True
+              │
+              ▼
+        Ouve usuário
+              │
+     ┌────────┴────────┐
+     │                 │
+     ▼                 ▼
+Não entendeu      Texto reconhecido
+     │                 │
+     │                 ▼
+     │        É comando de saída?
+     │                 │
+     │          Sim ───┴──► Finaliza
+     │                 │
+     ▼                 ▼
+ Continua       Consulta o Gemini
+                      │
+                      ▼
+             Exibe resposta
+                      │
+                      ▼
+               Converte em voz
+                      │
+                      ▼
+              Volta ao while
 """
 
 from services.speech_to_text import ouvir
 from services.ia import perguntar
 from services.text_to_speech import falar
-from services.logger import logger
+from services.logger import registrar_log
+
+COMANDOS_SAIDA = [
+    "sair",
+    "encerrar",
+    "tchau",
+    "até logo",
+    "fim"
+]
 
 
 def main():
@@ -35,27 +61,40 @@ def main():
     print("ASSISTENTE DE VOZ")
     print("=" * 50)
 
-    pergunta = ouvir()
+    print("\nDiga 'sair' para finalizar.\n")
 
-    if pergunta is None:
+    registrar_log("Assistente iniciado.")
 
-        print("Não consegui entender.")
+    while True:
 
-        return
+        pergunta = ouvir()
 
-    print(f"Você disse: {pergunta}")
+        if not pergunta:
+            continue
 
-    logger.info(f"Pergunta: {pergunta}")
+        pergunta = pergunta.strip().lower()
 
-    resposta = perguntar(pergunta)
+        registrar_log(f"Usuário: {pergunta}")
 
-    logger.info(f"Resposta: {resposta}")
+        if pergunta in COMANDOS_SAIDA:
 
-    print()
+            resposta = "Até logo! Foi um prazer conversar com você."
 
-    print(resposta)
+            print(f"\nAssistente: {resposta}\n")
 
-    falar(resposta)
+            registrar_log("Assistente encerrado.")
+
+            falar(resposta)
+
+            break
+
+        resposta = perguntar(pergunta)
+
+        print(f"\nAssistente: {resposta}\n")
+
+        registrar_log(f"Assistente: {resposta}")
+
+        falar(resposta)
 
 
 if __name__ == "__main__":

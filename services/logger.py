@@ -1,24 +1,41 @@
 """
+=========================================================
+LOGGER
+Versão 2.0
+=========================================================
+
 Fluxo
 
 Aplicação
      │
      ▼
- Logger
+registrar_log()
+     │
+     ▼
+logging
      │
      ▼
 logs/app.log
 """
 
 import logging
-import os
+from pathlib import Path
 
-os.makedirs("logs", exist_ok=True)
+# Cria a pasta de logs caso não exista
+Path("logs").mkdir(exist_ok=True)
 
 logging.basicConfig(
     filename="logs/app.log",
     level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s"
+    format="%(asctime)s | %(levelname)s | %(message)s",
+    encoding="utf-8"
 )
 
 logger = logging.getLogger("Assistente")
+
+
+def registrar_log(mensagem: str):
+    """
+    Registra mensagens no arquivo de log.
+    """
+    logger.info(mensagem)
